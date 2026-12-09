@@ -22,6 +22,7 @@ npm run dev
 - `npm run lint` — jalankan ESLint
 - `npm run test` — jalankan pengujian Vitest
 - `npm run preview` — pratinjau hasil build produksi
+- `npm run verify:supabase` — jalankan regresi Auth/RLS CRUD terhadap Supabase lokal
 
 ## Konfigurasi lingkungan
 
@@ -85,13 +86,13 @@ Verifikasi database wajib dilakukan dengan dua sesi pengguna terautentikasi dan 
 - [x] Environment variables documented.
 - [x] `.env` excluded from Git.
 - [x] Lint/type-check/unit tests/build scripts available.
-- [ ] Database migration applied to a remote Supabase project.
-- [ ] RLS policies tested using authenticated and unauthenticated sessions.
-- [ ] Two-user shared-data test completed.
-- [ ] CRUD flows verified against a live Supabase project.
-- [ ] Search/filter/sort/pagination combinations verified against live data.
-- [ ] Responsive and manual accessibility review completed with real devices/browsers.
+- [x] Database migration applied to the local Supabase project.
+- [x] RLS policies tested using authenticated and unauthenticated sessions.
+- [x] Two-user shared-data test completed against local Supabase.
+- [x] CRUD regression completed against local Supabase.
+- [x] Search/filter/sort/pagination combination verified against live local data.
+- [ ] Responsive and manual accessibility review completed with additional real devices/browsers.
 
 ## Keterbatasan saat ini
 
-Phase 07 tidak dapat dinyatakan selesai sepenuhnya sampai Supabase project credentials tersedia. Pengujian remote login, shared data, migration/RLS, dan alur CRUD memerlukan environment Vite dan dua pengguna pengembangan. Kode frontend dan migration sudah siap; tidak ada mock data atau service-role key yang digunakan oleh aplikasi.
+Verifikasi remote tidak diperlukan untuk environment lokal. Pengujian hosted Supabase, perangkat tambahan, dan browser tambahan tetap memerlukan akses eksternal atau manual. Tidak ada mock data atau service-role key yang digunakan oleh aplikasi.

@@ -9,6 +9,7 @@
     "lint": "eslint .",
     "typecheck": "tsc -b --pretty false",
     "test": "vitest run",
+    "verify:supabase": "node scripts/verify-supabase.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
