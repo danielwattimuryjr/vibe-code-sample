@@ -79,3 +79,19 @@ npx supabase db push
 Migration berada di `supabase/migrations/202612090001_create_inventory_items.sql`. Migration membuat tabel inventaris, constraint, indeks, trigger `updated_at`, dan RLS untuk operasi pengguna terautentikasi.
 
 Verifikasi database wajib dilakukan dengan dua sesi pengguna terautentikasi dan satu sesi tanpa autentikasi. Pengujian UI saja tidak cukup untuk membuktikan RLS.
+
+## Release checklist
+
+- [x] Environment variables documented.
+- [x] `.env` excluded from Git.
+- [x] Lint/type-check/unit tests/build scripts available.
+- [ ] Database migration applied to a remote Supabase project.
+- [ ] RLS policies tested using authenticated and unauthenticated sessions.
+- [ ] Two-user shared-data test completed.
+- [ ] CRUD flows verified against a live Supabase project.
+- [ ] Search/filter/sort/pagination combinations verified against live data.
+- [ ] Responsive and manual accessibility review completed with real devices/browsers.
+
+## Keterbatasan saat ini
+
+Phase 07 tidak dapat dinyatakan selesai sepenuhnya sampai Supabase project credentials tersedia. Pengujian remote login, shared data, migration/RLS, dan alur CRUD memerlukan environment Vite dan dua pengguna pengembangan. Kode frontend dan migration sudah siap; tidak ada mock data atau service-role key yang digunakan oleh aplikasi.

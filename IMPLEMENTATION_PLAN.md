@@ -17,7 +17,7 @@ Implement the application in small, verifiable phases. Complete each phase's acc
 - **Phase 04 — Create Inventory Item:** Complete — verified 2026-12-09
 - **Phase 05 — Item Detail & Update:** Complete — verified 2026-12-09
 - **Phase 06 — Delete Inventory Item:** Complete — verified 2026-12-09
-- **Phase 07 — Quality, Responsive UI & Handover:** Not started
+- **Phase 07 — Quality, Responsive UI & Handover:** Incomplete — executable quality checks pass; live Supabase, RLS, two-user CRUD, and manual device/accessibility verification remain blocked
 
 ## Phase overview
 

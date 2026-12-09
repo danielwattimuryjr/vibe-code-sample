@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { InventoryItem } from '../types/inventory'
 import { useDeleteInventory } from '../hooks/useDeleteInventory'
 
@@ -13,6 +13,20 @@ export function DeleteInventoryDialog({ item, open, onClose, onSuccess }: Delete
     const mutation = useDeleteInventory()
     const [errorMessage, setErrorMessage] = useState<string | null>(null)
 
+    useEffect(() => {
+        if (!open) return
+
+        function handleEscape(event: KeyboardEvent) {
+            if (event.key === 'Escape' && !mutation.isPending) {
+                setErrorMessage(null)
+                onClose()
+            }
+        }
+
+        window.addEventListener('keydown', handleEscape)
+        return () => window.removeEventListener('keydown', handleEscape)
+    }, [mutation.isPending, open, onClose])
+
     if (!open || !item) return null
     const targetItem = item
 
@@ -25,7 +39,7 @@ export function DeleteInventoryDialog({ item, open, onClose, onSuccess }: Delete
         setErrorMessage(null)
         try {
             await mutation.mutateAsync(targetItem.id)
-            onClose()
+            closeDialog()
             onSuccess(targetItem)
         } catch (error) {
             const message = error instanceof Error ? error.message : 'Barang gagal dihapus.'
