@@ -16,7 +16,7 @@ Implement the application in small, verifiable phases. Complete each phase's acc
 - **Phase 03 — Inventory List:** Complete — verified 2026-12-09
 - **Phase 04 — Create Inventory Item:** Complete — verified 2026-12-09
 - **Phase 05 — Item Detail & Update:** Complete — verified 2026-12-09
-- **Phase 06 — Delete Inventory Item:** Not started
+- **Phase 06 — Delete Inventory Item:** Complete — verified 2026-12-09
 - **Phase 07 — Quality, Responsive UI & Handover:** Not started
 
 ## Phase overview

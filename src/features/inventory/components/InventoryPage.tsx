@@ -2,8 +2,9 @@ import { useState } from 'react'
 import { useDebouncedValue } from '../hooks/useDebouncedValue'
 import { useInventoryCategories } from '../hooks/useInventoryCategories'
 import { useInventoryList } from '../hooks/useInventoryList'
-import type { InventorySortDirection, InventorySortField } from '../types/inventory'
+import type { InventoryItem, InventorySortDirection, InventorySortField } from '../types/inventory'
 import { CreateInventoryDialog } from './CreateInventoryDialog'
+import { DeleteInventoryDialog } from './DeleteInventoryDialog'
 import { InventoryTable } from './InventoryTable'
 
 export function InventoryPage() {
@@ -15,6 +16,7 @@ export function InventoryPage() {
     const [page, setPage] = useState(1)
     const [pageSize, setPageSize] = useState(20)
     const [createOpen, setCreateOpen] = useState(false)
+    const [deleteItem, setDeleteItem] = useState<InventoryItem | null>(null)
     const [successMessage, setSuccessMessage] = useState<string | null>(null)
 
     const list = useInventoryList({
@@ -140,7 +142,15 @@ export function InventoryPage() {
 
                 {!list.isLoading && !list.isError && result && result.items.length > 0 && (
                     <>
-                        <InventoryTable items={result.items} sortField={sortField} sortDirection={sortDirection} onSort={handleSort} />
+                        <InventoryTable
+                            items={result.items}
+                            sortField={sortField}
+                            sortDirection={sortDirection}
+                            onSort={handleSort}
+                            onDelete={(item) => {
+                                setDeleteItem(item)
+                            }}
+                        />
                         <div className="flex flex-col gap-3 border-t border-slate-200 px-4 py-3 text-sm sm:flex-row sm:items-center sm:justify-between">
                             <p className="text-slate-600">Menampilkan {rangeStart}–{rangeEnd} dari {result.count} barang</p>
                             <div className="flex items-center gap-2">
@@ -159,6 +169,21 @@ export function InventoryPage() {
                 onSuccess={(name) => {
                     setSuccessMessage(`Barang "${name}" berhasil ditambahkan.`)
                     setPage(1)
+                }}
+            />
+
+            <DeleteInventoryDialog
+                item={deleteItem}
+                open={deleteItem !== null}
+                onClose={() => setDeleteItem(null)}
+                onSuccess={(item) => {
+                    setSuccessMessage(`Barang "${item.name}" berhasil dihapus.`)
+                    if (result?.items.length === 1 && page > 1) {
+                        setPage((current) => Math.max(1, current - 1))
+                    } else {
+                        setPage(1)
+                    }
+                    setDeleteItem(null)
                 }}
             />
         </main>

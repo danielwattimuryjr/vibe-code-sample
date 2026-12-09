@@ -6,6 +6,7 @@ interface InventoryTableProps {
     sortField: InventorySortField
     sortDirection: InventorySortDirection
     onSort: (field: InventorySortField) => void
+    onDelete: (item: InventoryItem) => void
 }
 
 const currency = new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 2 })
@@ -31,7 +32,7 @@ function SortButton({ field, activeField, direction, label, onSort }: {
     )
 }
 
-export function InventoryTable({ items, sortField, sortDirection, onSort }: InventoryTableProps) {
+export function InventoryTable({ items, sortField, sortDirection, onSort, onDelete }: InventoryTableProps) {
     return (
         <>
             <div className="hidden overflow-x-auto md:block">
@@ -61,9 +62,12 @@ export function InventoryTable({ items, sortField, sortDirection, onSort }: Inve
                                 <td className="px-4 py-3 whitespace-nowrap">{formatPrice(item.selling_price)}</td>
                                 <td className="px-4 py-3 whitespace-nowrap text-slate-600">{dateTime.format(new Date(item.updated_at))}</td>
                                 <td className="px-4 py-3">
-                                    <Link to={`/inventory/${item.id}`} className="rounded-md border border-slate-300 px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-100">
-                                        Detail
-                                    </Link>
+                                    <div className="flex gap-2">
+                                        <Link to={`/inventory/${item.id}`} className="rounded-md border border-slate-300 px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-100">
+                                            Detail
+                                        </Link>
+                                        <button type="button" onClick={() => onDelete(item)} className="rounded-md border border-red-200 px-3 py-2 text-xs font-medium text-red-700 hover:bg-red-50">Hapus</button>
+                                    </div>
                                 </td>
                             </tr>
                         ))}
@@ -87,7 +91,10 @@ export function InventoryTable({ items, sortField, sortDirection, onSort }: Inve
                             <div><dt className="text-slate-500">Harga beli</dt><dd>{formatPrice(item.purchase_price)}</dd></div>
                             <div><dt className="text-slate-500">Harga jual</dt><dd>{formatPrice(item.selling_price)}</dd></div>
                         </dl>
-                        <Link to={`/inventory/${item.id}`} className="mt-3 inline-flex rounded-md border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700">Detail</Link>
+                        <div className="mt-3 flex gap-2">
+                            <Link to={`/inventory/${item.id}`} className="inline-flex rounded-md border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700">Detail</Link>
+                            <button type="button" onClick={() => onDelete(item)} className="rounded-md border border-red-200 px-3 py-2 text-sm font-medium text-red-700">Hapus</button>
+                        </div>
                     </article>
                 ))}
             </div>

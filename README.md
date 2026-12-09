@@ -58,6 +58,10 @@ Setiap baris inventaris memiliki aksi **Detail** yang membuka rute `/inventory/:
 
 Perubahan berhasil memperbarui cache detail dan daftar. Duplikat SKU ditampilkan pada field SKU. Record yang dihapus atau ID yang tidak dikenal menampilkan state Barang Tidak Ditemukan.
 
+## Penghapusan barang
+
+Tombol **Hapus** pada daftar atau halaman detail membuka dialog konfirmasi dua langkah. Dialog menampilkan nama dan SKU target serta menonaktifkan tombol selama mutation berjalan. Pembatalan meninggalkan data tanpa perubahan. Setelah berhasil, query inventaris dan cache detail diperbarui; daftar kembali ke halaman sebelumnya bila halaman terakhir menjadi kosong.
+
 ## Setup Supabase
 
 1. Buat atau pilih proyek Supabase pengembangan.
