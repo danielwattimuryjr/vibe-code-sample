@@ -3,6 +3,7 @@ import { useDebouncedValue } from '../hooks/useDebouncedValue'
 import { useInventoryCategories } from '../hooks/useInventoryCategories'
 import { useInventoryList } from '../hooks/useInventoryList'
 import type { InventorySortDirection, InventorySortField } from '../types/inventory'
+import { CreateInventoryDialog } from './CreateInventoryDialog'
 import { InventoryTable } from './InventoryTable'
 
 export function InventoryPage() {
@@ -13,6 +14,8 @@ export function InventoryPage() {
     const [sortDirection, setSortDirection] = useState<InventorySortDirection>('desc')
     const [page, setPage] = useState(1)
     const [pageSize, setPageSize] = useState(20)
+    const [createOpen, setCreateOpen] = useState(false)
+    const [successMessage, setSuccessMessage] = useState<string | null>(null)
 
     const list = useInventoryList({
         search,
@@ -42,10 +45,20 @@ export function InventoryPage() {
 
     return (
         <main className="mx-auto min-h-[calc(100vh-4rem)] max-w-7xl px-4 py-6 sm:px-6">
-            <div className="mb-6">
-                <p className="text-sm font-medium text-blue-700">Inventaris</p>
-                <h1 className="mt-1 text-2xl font-bold text-slate-950 sm:text-3xl">Daftar Barang</h1>
+            <div className="mb-6 flex items-end justify-between gap-4">
+                <div>
+                    <p className="text-sm font-medium text-blue-700">Inventaris</p>
+                    <h1 className="mt-1 text-2xl font-bold text-slate-950 sm:text-3xl">Daftar Barang</h1>
+                </div>
+                <button type="button" onClick={() => setCreateOpen(true)} className="h-10 shrink-0 rounded-md bg-slate-900 px-4 text-sm font-medium text-white">Tambah Barang</button>
             </div>
+
+            {successMessage && (
+                <div role="status" className="mb-4 flex items-center justify-between rounded-md border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800">
+                    <span>{successMessage}</span>
+                    <button type="button" onClick={() => setSuccessMessage(null)} className="ml-3 font-semibold" aria-label="Tutup pemberitahuan">×</button>
+                </div>
+            )}
 
             <section className="rounded-xl border border-slate-200 bg-white shadow-sm">
                 <div className="grid gap-3 border-b border-slate-200 p-4 sm:grid-cols-2 lg:grid-cols-[minmax(240px,1fr)_220px_180px]">
@@ -139,6 +152,15 @@ export function InventoryPage() {
                     </>
                 )}
             </section>
+
+            <CreateInventoryDialog
+                open={createOpen}
+                onClose={() => setCreateOpen(false)}
+                onSuccess={(name) => {
+                    setSuccessMessage(`Barang "${name}" berhasil ditambahkan.`)
+                    setPage(1)
+                }}
+            />
         </main>
     )
 }

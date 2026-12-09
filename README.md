@@ -46,6 +46,12 @@ Rute utama menampilkan daftar barang dengan pencarian nama/SKU yang diberi jeda 
 
 Parameter daftar adalah `search`, `category`, `sortField`, `sortDirection`, `page`, dan `pageSize`. Pengurutan sekunder menggunakan `id` agar urutan pagination stabil. Tampilan menggunakan tabel pada desktop dan kartu ringkas pada layar kecil.
 
+## Pembuatan barang
+
+Halaman daftar menyediakan tombol **Tambah Barang** yang membuka dialog formulir. Form menggunakan React Hook Form dan skema Zod dari domain inventaris. Stok bawaan adalah nol; teks dipangkas; SKU dinormalisasi huruf kapital; dan harga pilihan kosong menjadi `null`.
+
+Pembuatan dilakukan melalui mutation Supabase dan menonaktifkan tombol saat proses berjalan. Duplikat SKU ditampilkan pada field SKU. Setelah berhasil, dialog ditutup, pesan sukses ditampilkan, dan seluruh query inventaris di-refresh.
+
 ## Setup Supabase
 
 1. Buat atau pilih proyek Supabase pengembangan.

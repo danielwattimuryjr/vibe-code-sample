@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { describe, expect, it, vi } from 'vitest'
 import { InventoryPage } from './InventoryPage'
 
@@ -34,7 +35,13 @@ vi.mock('../hooks/useInventoryList', () => ({
 
 describe('halaman daftar inventaris', () => {
     it('menampilkan tabel, filter, dan rentang hasil', () => {
-        render(<InventoryPage />)
+        const queryClient = new QueryClient()
+
+        render(
+            <QueryClientProvider client={queryClient}>
+                <InventoryPage />
+            </QueryClientProvider>,
+        )
 
         expect(screen.getByRole('heading', { name: 'Daftar Barang' })).toBeInTheDocument()
         expect(screen.getAllByText('Kertas A4').length).toBeGreaterThan(0)

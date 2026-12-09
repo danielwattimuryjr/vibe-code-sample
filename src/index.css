@@ -79,3 +79,18 @@ code {
   padding: 4px 8px;
   background: var(--code-bg);
 }
+
+.form-input {
+  min-height: 2.5rem;
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.375rem;
+  background: #fff;
+  padding: 0.5rem 0.75rem;
+}
+
+.form-input:focus {
+  border-color: #64748b;
+  outline: 2px solid transparent;
+  box-shadow: 0 0 0 2px #94a3b8;
+}
