@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it, vi } from 'vitest'
 import { InventoryPage } from './InventoryPage'
 
@@ -38,9 +39,11 @@ describe('halaman daftar inventaris', () => {
         const queryClient = new QueryClient()
 
         render(
-            <QueryClientProvider client={queryClient}>
-                <InventoryPage />
-            </QueryClientProvider>,
+            <MemoryRouter>
+                <QueryClientProvider client={queryClient}>
+                    <InventoryPage />
+                </QueryClientProvider>
+            </MemoryRouter>,
         )
 
         expect(screen.getByRole('heading', { name: 'Daftar Barang' })).toBeInTheDocument()

@@ -52,6 +52,12 @@ Halaman daftar menyediakan tombol **Tambah Barang** yang membuka dialog formulir
 
 Pembuatan dilakukan melalui mutation Supabase dan menonaktifkan tombol saat proses berjalan. Duplikat SKU ditampilkan pada field SKU. Setelah berhasil, dialog ditutup, pesan sukses ditampilkan, dan seluruh query inventaris di-refresh.
 
+## Detail dan ubah barang
+
+Setiap baris inventaris memiliki aksi **Detail** yang membuka rute `/inventory/:id`. Halaman detail menampilkan seluruh field barang, deskripsi, dan timestamps. Tombol **Ubah Barang** membuka form terprefill yang menggunakan aturan validasi dan normalisasi yang sama dengan pembuatan barang.
+
+Perubahan berhasil memperbarui cache detail dan daftar. Duplikat SKU ditampilkan pada field SKU. Record yang dihapus atau ID yang tidak dikenal menampilkan state Barang Tidak Ditemukan.
+
 ## Setup Supabase
 
 1. Buat atau pilih proyek Supabase pengembangan.

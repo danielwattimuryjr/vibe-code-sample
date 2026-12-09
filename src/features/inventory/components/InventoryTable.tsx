@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import type { InventoryItem, InventorySortDirection, InventorySortField } from '../types/inventory'
 
 interface InventoryTableProps {
@@ -59,7 +60,11 @@ export function InventoryTable({ items, sortField, sortDirection, onSort }: Inve
                                 <td className="px-4 py-3 whitespace-nowrap">{formatPrice(item.purchase_price)}</td>
                                 <td className="px-4 py-3 whitespace-nowrap">{formatPrice(item.selling_price)}</td>
                                 <td className="px-4 py-3 whitespace-nowrap text-slate-600">{dateTime.format(new Date(item.updated_at))}</td>
-                                <td className="px-4 py-3 text-slate-400">—</td>
+                                <td className="px-4 py-3">
+                                    <Link to={`/inventory/${item.id}`} className="rounded-md border border-slate-300 px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-100">
+                                        Detail
+                                    </Link>
+                                </td>
                             </tr>
                         ))}
                     </tbody>
@@ -82,6 +87,7 @@ export function InventoryTable({ items, sortField, sortDirection, onSort }: Inve
                             <div><dt className="text-slate-500">Harga beli</dt><dd>{formatPrice(item.purchase_price)}</dd></div>
                             <div><dt className="text-slate-500">Harga jual</dt><dd>{formatPrice(item.selling_price)}</dd></div>
                         </dl>
+                        <Link to={`/inventory/${item.id}`} className="mt-3 inline-flex rounded-md border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700">Detail</Link>
                     </article>
                 ))}
             </div>
