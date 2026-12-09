@@ -32,6 +32,14 @@ Salin `.env.example` menjadi `.env.local`, lalu isi variabel Supabase:
 
 Jangan menaruh service-role key pada variabel Vite atau sumber frontend.
 
+## Domain inventaris
+
+Model inventaris berada di `src/features/inventory/types/inventory.ts`. Zod untuk create dan update berada di `src/features/inventory/schemas/inventorySchema.ts`. Nama, SKU, satuan, kategori, dan deskripsi dipangkas sebelum disimpan; SKU dinormalisasi menjadi huruf kapital. Stok harus bilangan bulat tidak negatif, sedangkan harga pilihan diterjemahkan menjadi angka atau `null`.
+
+Operasi data inventaris terpusat di `src/features/inventory/services/inventoryService.ts` dengan fungsi `listInventory`, `getInventoryItem`, `createInventoryItem`, `updateInventoryItem`, dan `deleteInventoryItem`. Kesalahan Supabase diterjemahkan menjadi `InventoryError`, termasuk duplikat SKU.
+
+Kunci TanStack Query didefinisikan di `src/features/inventory/queries/inventoryKeys.ts`. Kunci daftar mencakup pencarian, kategori, bidang dan arah sortir, halaman, serta ukuran halaman.
+
 ## Setup Supabase
 
 1. Buat atau pilih proyek Supabase pengembangan.
