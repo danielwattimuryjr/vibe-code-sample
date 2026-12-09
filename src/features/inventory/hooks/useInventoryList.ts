@@ -4,8 +4,8 @@ import { listInventory } from '../services/inventoryService'
 import type { InventoryListParams } from '../types/inventory'
 
 export function useInventoryList(params: InventoryListParams) {
-  return useQuery({
-    queryKey: inventoryKeys.list(params),
-    queryFn: () => listInventory(params),
-  })
+    return useQuery({
+        queryKey: inventoryKeys.list(params),
+        queryFn: () => listInventory(params),
+    })
 }
