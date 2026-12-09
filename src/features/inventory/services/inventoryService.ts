@@ -73,6 +73,24 @@ export async function listInventory(params: InventoryListParams = {}): Promise<I
     }
 }
 
+export async function listInventoryCategories(): Promise<string[]> {
+    const { data, error } = await getSupabaseClient()
+        .from('inventory_items')
+        .select('category')
+        .not('category', 'is', null)
+        .order('category', { ascending: true })
+
+    if (error) throw mapInventorySupabaseError(error)
+
+    const categories = new Set<string>()
+    for (const row of (data ?? []) as Array<{ category: string | null }>) {
+        const category = row.category?.trim()
+        if (category) categories.add(category)
+    }
+
+    return [...categories].sort((a, b) => a.localeCompare(b, 'id'))
+}
+
 export async function getInventoryItem(id: string): Promise<InventoryItem> {
     const { data, error } = await getSupabaseClient()
         .from('inventory_items')

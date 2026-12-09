@@ -40,6 +40,12 @@ Operasi data inventaris terpusat di `src/features/inventory/services/inventorySe
 
 Kunci TanStack Query didefinisikan di `src/features/inventory/queries/inventoryKeys.ts`. Kunci daftar mencakup pencarian, kategori, bidang dan arah sortir, halaman, serta ukuran halaman.
 
+## Daftar inventaris
+
+Rute utama menampilkan daftar barang dengan pencarian nama/SKU yang diberi jeda 300 ms, filter kategori dari nilai yang tersimpan, pengurutan server untuk nama/SKU/stok/tanggal pembaruan, dan pagination server dengan jumlah pasti. Setiap perubahan pencarian, kategori, atau ukuran halaman mengembalikan pengguna ke halaman pertama.
+
+Parameter daftar adalah `search`, `category`, `sortField`, `sortDirection`, `page`, dan `pageSize`. Pengurutan sekunder menggunakan `id` agar urutan pagination stabil. Tampilan menggunakan tabel pada desktop dan kartu ringkas pada layar kecil.
+
 ## Setup Supabase
 
 1. Buat atau pilih proyek Supabase pengembangan.

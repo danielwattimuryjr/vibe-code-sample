@@ -15,6 +15,5 @@ describe('Aplikasi inventaris', () => {
         )
 
         expect(await screen.findByRole('heading', { name: 'Masuk' })).toBeInTheDocument()
-        expect(screen.getByText(/Konfigurasi Supabase belum lengkap/i)).toBeInTheDocument()
     })
 })

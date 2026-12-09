@@ -13,7 +13,7 @@ Implement the application in small, verifiable phases. Complete each phase's acc
 - **Phase 00 — Project Setup:** Complete — verified 2026-12-09
 - **Phase 01 — Supabase Foundation & Authentication:** Incomplete — local implementation verified; remote migration and RLS verification require Supabase credentials
 - **Phase 02 — Inventory Domain Foundation:** Complete — verified 2026-12-09
-- **Phase 03 — Inventory List:** Not started
+- **Phase 03 — Inventory List:** Complete — verified 2026-12-09
 - **Phase 04 — Create Inventory Item:** Not started
 - **Phase 05 — Item Detail & Update:** Not started
 - **Phase 06 — Delete Inventory Item:** Not started
